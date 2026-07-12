@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediScanAI v2.0 — Présentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Grille médicale animée en arrière-plan global -->
+  <div class="medical-grid" aria-hidden="true"></div>
+
+  <!-- Logo fixe -->
+  <header class="top-bar">
+    <div class="logo">
+      <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="4" fill="none" stroke="#00d4ff" stroke-width="1.5"/>
+        <path d="M8 16h16M16 8v16" stroke="#14b8a6" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="4" fill="#00d4ff" opacity="0.3"/>
+      </svg>
+      <span>MediScan<strong>AI</strong></span>
+    </div>
+    <div class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">18</span></div>
+  </header>
+
+  <!-- Conteneur principal des slides -->
+  <main id="presentation" class="presentation">
+
+    <!-- SLIDE 1 — Titre -->
+    <section class="slide slide-title active" data-slide="1" data-section="intro">
+      <div class="slide-inner">
+        <div class="title-badge anim-item">Projet de fin d'études — Recherche clinique</div>
+        <h1 class="main-title anim-item">
+          <span class="title-accent">MediScan</span>AI
+          <span class="version">v2.0</span>
+        </h1>
+        <p class="subtitle anim-item">Système intelligent d'aide au diagnostic de fractures cervicales (C1–C7) à partir d'examens CT DICOM</p>
+        <div class="title-logo-placeholder anim-item">
+          <svg viewBox="0 0 120 120" class="spine-logo">
+            <defs>
+              <linearGradient id="spineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#00d4ff"/>
+                <stop offset="100%" stop-color="#14b8a6"/>
+              </linearGradient>
+            </defs>
+            <rect x="10" y="10" width="100" height="100" rx="12" fill="#111a2e" stroke="#1e2d4a" stroke-width="2"/>
+            <g transform="translate(60,30)">
+              <rect x="-8" y="0" width="16" height="12" rx="3" fill="url(#spineGrad)" opacity="0.9"/>
+              <rect x="-8" y="16" width="16" height="12" rx="3" fill="url(#spineGrad)" opacity="0.8"/>
+              <rect x="-8" y="32" width="16" height="12" rx="3" fill="url(#spineGrad)" opacity="0.7"/>
+              <rect x="-8" y="48" width="16" height="12" rx="3" fill="url(#spineGrad)" opacity="0.6"/>
+              <rect x="-8" y="64" width="16" height="12" rx="3" fill="url(#spineGrad)" opacity="0.5"/>
+            </g>
+            <text x="60" y="108" text-anchor="middle" fill="#8b9dc4" font-size="8" font-family="Inter">CT · IA · 3D</text>
+          </svg>
+        </div>
+        <p class="author anim-item">Présentation jury — 2026</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 — Problème clinique -->
+    <section class="slide" data-slide="2" data-section="intro">
+      <div class="slide-inner two-col">
+        <div class="col-text">
+          <span class="section-tag anim-item">01 — Contexte</span>
+          <h2 class="anim-item">Problème clinique</h2>
+          <p class="lead anim-item">Les fractures cervicales (C1–C7) représentent un enjeu majeur en traumatologie. Un diagnostic tardif peut entraîner des complications neurologiques graves.</p>
+          <ul class="bullet-list anim-item">
+            <li>Volume élevé d'examens CT à analyser manuellement</li>
+            <li>Variabilité inter-observateur sur les coupes axiales</li>
+            <li>Localisation vertébrale précise indispensable au traitement</li>
+            <li>Besoin d'un outil d'aide à la décision fiable et traçable</li>
+          </ul>
+        </div>
+        <div class="col-visual">
+          <div class="stats-panel glass-panel anim-item">
+            <div class="stat-card">
+              <span class="stat-number" data-count="7">0</span>
+              <span class="stat-label">Vertèbres cervicales</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-count="200">0</span>
+              <span class="stat-suffix">+</span>
+              <span class="stat-label">Coupes CT par examen</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-count="100">0</span>
+              <span class="stat-suffix">%</span>
+              <span class="stat-label">Enjeu neurologique</span>
+            </div>
+          </div>
+          <div class="warning-box anim-item">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#ffa048" d="M12 2L1 21h22M12 9v4m0 4h.01"/></svg>
+            <span>Outil d'aide à la décision — validation médicale obligatoire</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="stats">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 3 — Solution proposée -->
+    <section class="slide" data-slide="3" data-section="intro">
+      <div class="slide-inner">
+        <span class="section-tag anim-item">02 — Solution</span>
+        <h2 class="anim-item">MediScanAI — Vue d'ensemble</h2>
+        <div class="pipeline-overview anim-item">
+          <div class="pipeline-step" data-step="1">
+            <div class="step-icon">📁</div>
+            <h3>DICOM</h3>
+            <p>Upload & parsing pydicom</p>
+          </div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-step" data-step="2">
+            <div class="step-icon">🧠</div>
+            <h3>IA</h3>
+            <p>3 modèles PyTorch</p>
+          </div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-step" data-step="3">
+            <div class="step-icon">👁</div>
+            <h3>Visualisation</h3>
+            <p>Viewer 2D + 3D</p>
+          </div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-step" data-step="4">
+            <div class="step-icon">📄</div>
+            <h3>Rapport</h3>
+            <p>PDF clinique</p>
+          </div>
+        </div>
+        <div class="stack-badges anim-item">
+          <span class="badge">React 19</span>
+          <span class="badge">FastAPI</span>
+          <span class="badge">PyTorch</span>
+          <span class="badge">Cornerstone.js</span>
+          <span class="badge">Three.js</span>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="pipeline-overview">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 4 — Architecture globale -->
+    <section class="slide" data-slide="4" data-section="architecture">
+      <div class="slide-inner two-col">
+        <div class="col-text">
+          <span class="section-tag anim-item">03 — Architecture</span>
+          <h2 class="anim-item">Architecture globale</h2>
+          <p class="anim-item">Application full-stack : frontend React communique avec l'API FastAPI via Axios. Les modèles PyTorch tournent côté serveur avec cache SQLite.</p>
+          <div class="mono-box anim-item">
+            <code>Frontend React ↔ REST API ↔ SQLite + PyTorch</code>
+          </div>
+        </div>
+        <div class="col-visual">
+          <div class="arch-diagram glass-panel" id="arch-diagram">
+            <div class="arch-block" id="arch-frontend">
+              <span class="arch-label">Frontend</span>
+              <span class="arch-detail">React 19 · Vite · TS</span>
+            </div>
+            <svg class="arch-flow-svg" viewBox="0 0 300 60">
+              <line x1="150" y1="5" x2="150" y2="25" stroke="#1e2d4a" stroke-width="2"/>
+              <line x1="150" y1="35" x2="150" y2="55" stroke="#1e2d4a" stroke-width="2"/>
+              <circle class="data-particle" cx="150" cy="5" r="4" fill="#00d4ff" opacity="0"/>
+              <circle class="data-particle" cx="150" cy="30" r="4" fill="#14b8a6" opacity="0"/>
+            </svg>
+            <div class="arch-block" id="arch-api">
+              <span class="arch-label">API FastAPI</span>
+              <span class="arch-detail">JWT · Services · Routes</span>
+            </div>
+            <div class="arch-block" id="arch-data">
+              <span class="arch-label">Données & IA</span>
+              <span class="arch-detail">SQLite · PyTorch · Cache</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="arch-flow">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 5 — Couches backend -->
+    <section class="slide" data-slide="5" data-section="architecture">
+      <div class="slide-inner two-col">
+        <div class="col-text">
+          <span class="section-tag anim-item">04 — Backend</span>
+          <h2 class="anim-item">Couches backend</h2>
+          <p class="anim-item">Architecture en couches : routes API exposent les endpoints, services orchestrent la logique métier, modèles PyTorch effectuent l'inférence.</p>
+          <ul class="layer-list anim-item">
+            <li><strong>Routes</strong> — /import, /viewer, /rapport, /auth</li>
+            <li><strong>Services</strong> — DicomService, ReconstructionService</li>
+            <li><strong>Modèles</strong> — DenseNet, Faster R-CNN</li>
+            <li><strong>Cache</strong> — v11_final (reconstruction 3D)</li>
+          </ul>
+        </div>
+        <div class="col-visual">
+          <div class="layer-stack glass-panel" id="backend-layers">
+            <div class="layer-block" data-layer="routes">
+              <span class="layer-num">L1</span>
+              <span>Routes API</span>
+              <code>FastAPI routers</code>
+            </div>
+            <div class="layer-block" data-layer="services">
+              <span class="layer-num">L2</span>
+              <span>Services</span>
+              <code>DicomService · PDF</code>
+            </div>
+            <div class="layer-block" data-layer="models">
+              <span class="layer-num">L3</span>
+              <span>Modèles IA</span>
+              <code>PyTorch · timm</code>
+            </div>
+            <div class="layer-block" data-layer="cache">
+              <span class="layer-num">L4</span>
+              <span>Cache & DB</span>
+              <code>SQLite · v11_final</code>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="backend-layers">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 6 — Couches frontend -->
+    <section class="slide" data-slide="6" data-section="architecture">
+      <div class="slide-inner two-col">
+        <div class="col-text">
+          <span class="section-tag anim-item">05 — Frontend</span>
+          <h2 class="anim-item">Couches frontend</h2>
+          <p class="anim-item">Interface React modulaire avec state management Zustand et synchronisation temps réel entre viewer 2D (Cornerstone) et 3D (Three.js).</p>
+          <ul class="layer-list anim-item">
+            <li><strong>Pages</strong> — /dashboard, /viewer/:id, /import</li>
+            <li><strong>Components</strong> — Viewer2D, Viewer3D, ScorePanel</li>
+            <li><strong>Store</strong> — Zustand + React Query</li>
+            <li><strong>API</strong> — Axios avec JWT interceptors</li>
+          </ul>
+        </div>
+        <div class="col-visual">
+          <div class="frontend-sync glass-panel" id="frontend-sync">
+            <div class="sync-panel" id="sync-2d">
+              <span class="sync-label">Viewer 2D</span>
+              <div class="sync-viewport">
+                <div class="ct-slice"></div>
+              </div>
+            </div>
+            <div class="sync-connector">
+              <div class="sync-line"></div>
+              <span>Zustand</span>
+            </div>
+            <div class="sync-panel" id="sync-3d">
+              <span class="sync-label">Viewer 3D</span>
+              <div class="sync-viewport">
+                <div class="bone-mesh"></div>
+              </div>
+            </div>
+            <div class="sync-panel scores" id="sync-scores">
+              <span class="sync-label">Scores IA</span>
+              <div class="mini-bars">
+                <div class="mini-bar" style="--h:60%"></div>
+                <div class="mini-bar" style="--h:40%"></div>
+                <div class="mini-bar" style="--h:80%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="frontend-sync">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 7 — Vue pipeline IA -->
+    <section class="slide" data-slide="7" data-section="ia">
+      <div class="slide-inner">
+        <span class="section-tag anim-item">06 — Pipeline IA</span>
+        <h2 class="anim-item">Pipeline d'orchestration</h2>
+        <div class="ia-pipeline glass-panel anim-item" id="ia-pipeline">
+          <div class="ia-step" data-ia="dicom"><span>DICOM</span><small>DicomService</small></div>
+          <div class="ia-arrow">↓</div>
+          <div class="ia-step" data-ia="sample"><span>Échantillonnage</span><small>max_coupes ≈ 50</small></div>
+          <div class="ia-arrow">↓</div>
+          <div class="ia-step" data-ia="m1"><span>M1 Triage</span><small>DenseNet-121</small></div>
+          <div class="ia-arrow">↓</div>
+          <div class="ia-step" data-ia="m2"><span>M2 Localisation</span><small>Faster R-CNN</small></div>
+          <div class="ia-arrow">↓</div>
+          <div class="ia-step" data-ia="m3"><span>M3 Vertèbre</span><small>C1–C7</small></div>
+          <div class="ia-arrow">↓</div>
+          <div class="ia-step" data-ia="agg"><span>Agrégation</span><small>Scores + risque</small></div>
+          <div class="ia-arrow">↓</div>
+          <div class="ia-step" data-ia="out"><span>Grad-CAM · 3D · PDF</span></div>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="ia-pipeline">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 8 — Modèle 1 Triage -->
+    <section class="slide" data-slide="8" data-section="ia">
+      <div class="slide-inner two-col">
+        <div class="col-text">
+          <span class="section-tag anim-item">07 — Modèle 1</span>
+          <h2 class="anim-item">Triage — DenseNet-121 2.5D</h2>
+          <div class="mono-box anim-item">
+            <code>model1_classifier_densenet121.pth</code>
+          </div>
+          <p class="anim-item">Entrée : tenseur <code>(1, 5, 384, 384)</code> — 5 coupes CT empilées. Sortie : probabilité sigmoid [0, 1].</p>
+          <div class="threshold-legend anim-item">
+            <div class="threshold-item normal"><span>&lt; 0.15</span> Normal</div>
+            <div class="threshold-item uncertain"><span>0.15 – 0.30</span> Incertain</div>
+            <div class="threshold-item elevated"><span>≥ 0.30</span> Élevé</div>
+          </div>
+          <p class="metric-highlight anim-item">Recall <strong class="count-up" data-target="99.5">0</strong>% au seuil 0.15</p>
+        </div>
+        <div class="col-visual">
+          <div class="model-viz glass-panel" id="model1-viz">
+            <div class="slices-input">
+              <div class="slice-thumb" data-i="0"></div>
+              <div class="slice-thumb" data-i="1"></div>
+              <div class="slice-thumb" data-i="2"></div>
+              <div class="slice-thumb" data-i="3"></div>
+              <div class="slice-thumb" data-i="4"></div>
+            </div>
+            <div class="network-mini" id="densenet-nodes">
+              <svg viewBox="0 0 200 80" class="nn-svg">
+                <g class="nn-layer input-layer"></g>
+                <g class="nn-layer hidden-layer"></g>
+                <g class="nn-layer output-layer"></g>
+              </svg>
+            </div>
+            <div class="gauge-container">
+              <div class="gauge" id="triage-gauge">
+                <div class="gauge-fill"></div>
+                <div class="gauge-marker" style="left:72%"></div>
+              </div>
+              <span class="gauge-value" id="gauge-value">0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="model1">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 9 — Modèle 2 Faster R-CNN -->
+    <section class="slide" data-slide="9" data-section="ia">
+      <div class="slide-inner two-col">
+        <div class="col-text">
+          <span class="section-tag anim-item">08 — Modèle 2</span>
+          <h2 class="anim-item">Localisation — Faster R-CNN</h2>
+          <div class="mono-box anim-item">
+            <code>model2_fasterrcnn.pth</code>
+          </div>
+          <p class="anim-item">Architecture ResNet50-FPN (torchvision). Entrée RGB <code>(3, 512, 512)</code>.</p>
+          <ul class="spec-list anim-item">
+            <li>Seuil détection : <strong>0.50</strong></li>
+            <li>NMS : <strong>0.30</strong></li>
+            <li>Max détections : <strong>3</strong> / image</li>
+          </ul>
+          <p class="anim-item">Sortie : bounding boxes <code>[x1, y1, x2, y2]</code>, labels, scores.</p>
+        </div>
+        <div class="col-visual">
+          <div class="rcnn-viz glass-panel" id="rcnn-viz">
+            <div class="ct-fake-slice">
+              <div class="bbox" id="detection-box">
+                <span class="bbox-score">0.87</span>
+                <span class="bbox-handle tl"></span>
+                <span class="bbox-handle tr"></span>
+                <span class="bbox-handle bl"></span>
+                <span class="bbox-handle br"></span>
+              </div>
+            </div>
+            <div class="rcnn-label">Fracture détectée</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="model2">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 10 — Modèle 3 Vertèbre -->
+    <section class="slide" data-slide="10" data-section="ia">
+      <div class="slide-inner two-col">
+        <div class="col-text">
+          <span class="section-tag anim-item">09 — Modèle 3</span>
+          <h2 class="anim-item">Classification vertèbre C1–C7</h2>
+          <div class="mono-box anim-item">
+            <code>model3_vertebra_densenet121.pth</code>
+          </div>
+          <p class="anim-item">DenseNet-121 2.5D — 7 logits → softmax → C1 à C7.</p>
+          <p class="metric-highlight anim-item">Accuracy <strong class="count-up" data-target="95.07">0</strong>%</p>
+        </div>
+        <div class="col-visual">
+          <div class="vertebra-viz glass-panel" id="vertebra-viz">
+            <div class="spine-column">
+              <div class="vertebra" data-v="C1"><span>C1</span></div>
+              <div class="vertebra" data-v="C2"><span>C2</span></div>
+              <div class="vertebra" data-v="C3"><span>C3</span></div>
+              <div class="vertebra" data-v="C4"><span>C4</span></div>
+              <div class="vertebra active" data-v="C5"><span>C5</span></div>
+              <div class="vertebra" data-v="C6"><span>C6</span></div>
+              <div class="vertebra" data-v="C7"><span>C7</span></div>
+            </div>
+            <div class="softmax-bars">
+              <div class="softmax-bar" data-v="C1" style="--prob:8%"><span>C1</span><div class="bar-fill"></div><span>8%</span></div>
+              <div class="softmax-bar" data-v="C2" style="--prob:5%"><span>C2</span><div class="bar-fill"></div><span>5%</span></div>
+              <div class="softmax-bar" data-v="C3" style="--prob:12%"><span>C3</span><div class="bar-fill"></div><span>12%</span></div>
+              <div class="softmax-bar" data-v="C4" style="--prob:15%"><span>C4</span><div class="bar-fill"></div><span>15%</span></div>
+              <div class="softmax-bar active" data-v="C5" style="--prob:52%"><span>C5</span><div class="bar-fill"></div><span>52%</span></div>
+              <div class="softmax-bar" data-v="C6" style="--prob:5%"><span>C6</span><div class="bar-fill"></div><span>5%</span></div>
+              <div class="softmax-bar" data-v="C7" style="--prob:3%"><span>C7</span><div class="bar-fill"></div><span>3%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="model3">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 11 — Communication inter-modèles -->
+    <section class="slide" data-slide="11" data-section="ia">
+      <div class="slide-inner">
+        <span class="section-tag anim-item">10 — Orchestration</span>
+        <h2 class="anim-item">Communication inter-modèles</h2>
+        <div class="inter-model glass-panel" id="inter-model">
+          <div class="im-block" data-model="m1">
+            <div class="im-icon">M1</div>
+            <h4>Triage</h4>
+            <p>Filtre coupes suspectes</p>
+            <div class="im-output">&lt; 0.15 → rejet</div>
+          </div>
+          <div class="im-flow"><svg viewBox="0 0 60 20"><path d="M0,10 L50,10" stroke="#00d4ff" stroke-width="2" marker-end="url(#arrowhead)"/><defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#00d4ff"/></marker></defs></svg></div>
+          <div class="im-block" data-model="m2">
+            <div class="im-icon">M2</div>
+            <h4>Localisation</h4>
+            <p>Bounding box fracture</p>
+            <div class="im-output">score ≥ 0.50</div>
+          </div>
+          <div class="im-flow"><svg viewBox="0 0 60 20"><path d="M0,10 L50,10" stroke="#00d4ff" stroke-width="2" marker-end="url(#arrowhead2)"/><defs><marker id="arrowhead2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#00d4ff"/></marker></defs></svg></div>
+          <div class="im-block" data-model="m3">
+            <div class="im-icon">M3</div>
+            <h4>Vertèbre</h4>
+            <p>Identification C1–C7</p>
+            <div class="im-output">softmax → C5</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="inter-model">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 12 — Grad-CAM -->
+    <section class="slide" data-slide="12" data-section="ia">
+      <div class="slide-inner two-col">
+        <div class="col-text">
+          <span class="section-tag anim-item">11 — Grad-CAM</span>
+          <h2 class="anim-item">Heatmap d'attention</h2>
+          <p class="anim-item">Visualisation des régions activées par DenseNet via Grad-CAM sur la couche <code>features.norm5</code>.</p>
+          <ul class="bullet-list anim-item">
+            <li>Superposition PNG sur la coupe CT</li>
+            <li>Aide à l'interprétabilité clinique</li>
+            <li>Validation visuelle de la localisation IA</li>
+          </ul>
+        </div>
+        <div class="col-visual">
+          <div class="gradcam-viz glass-panel" id="gradcam-viz">
+            <div class="gradcam-slice">
+              <div class="gradcam-overlay" id="gradcam-overlay"></div>
+              <div class="gradcam-hotspot"></div>
+            </div>
+            <div class="gradcam-legend">
+              <span>Faible</span>
+              <div class="legend-gradient"></div>
+              <span>Élevé</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="gradcam">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 13 — Reconstruction 3D -->
+    <section class="slide" data-slide="13" data-section="3d">
+      <div class="slide-inner two-col">
+        <div class="col-text">
+          <span class="section-tag anim-item">12 — 3D</span>
+          <h2 class="anim-item">Reconstruction 3D</h2>
+          <p class="anim-item">Pipeline indépendant de l'IA — <code>reconstruction_service.py</code></p>
+          <ol class="numbered-list anim-item">
+            <li>Volume HU lissé (Gaussian)</li>
+            <li>Marching Cubes (seuil ~200 HU)</li>
+            <li>Laplacian smoothing</li>
+            <li>Rognage cervical Z : 18%–72%</li>
+            <li>Cache versionné <code>v11_final</code></li>
+          </ol>
+        </div>
+        <div class="col-visual">
+          <div class="marching-viz glass-panel" id="marching-viz">
+            <div class="morph-stage" id="stage-voxel">
+              <div class="voxel-grid"></div>
+              <span>Voxels HU</span>
+            </div>
+            <div class="morph-arrow">→</div>
+            <div class="morph-stage" id="stage-mesh">
+              <svg viewBox="0 0 100 120" class="mesh-svg">
+                <path d="M20,100 L50,20 L80,100 Z" fill="#ede0c8" opacity="0.3" stroke="#ede0c8" stroke-width="1"/>
+                <path d="M30,90 L50,40 L70,90" fill="none" stroke="#ede0c8" stroke-width="1.5"/>
+              </svg>
+              <span>Mesh surface</span>
+            </div>
+            <div class="morph-arrow">→</div>
+            <div class="morph-stage" id="stage-render">
+              <div class="bone-render"></div>
+              <span>Three.js ivoire</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="marching">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 14 — Viewer 3D clinique -->
+    <section class="slide" data-slide="14" data-section="3d">
+      <div class="slide-inner two-col">
+        <div class="col-text">
+          <span class="section-tag anim-item">13 — Viewer 3D</span>
+          <h2 class="anim-item">Viewer 3D clinique</h2>
+          <p class="anim-item">Rendu Three.js avec matériau os ivoire (<code>#ede0c8</code>), éclairage clinique et labels C1–C7 positionnés sur le mesh.</p>
+          <ul class="bullet-list anim-item">
+            <li>Colorisation par niveau de risque</li>
+            <li>Rotation interactive</li>
+            <li>Sync avec viewer 2D axial/sagittal/coronal</li>
+          </ul>
+        </div>
+        <div class="col-visual">
+          <div class="viewer3d-viz glass-panel" id="viewer3d-viz">
+            <svg viewBox="0 0 200 280" class="spine-3d-svg" id="spine-3d">
+              <defs>
+                <linearGradient id="boneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f5ead8"/>
+                  <stop offset="100%" stop-color="#d4c4a8"/>
+                </linearGradient>
+                <filter id="boneGlow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <g class="spine-group" transform="translate(100,140)">
+                <ellipse cx="0" cy="-90" rx="18" ry="10" fill="url(#boneGrad)" filter="url(#boneGlow)" class="v-label" data-v="C1"/>
+                <ellipse cx="0" cy="-60" rx="20" ry="11" fill="url(#boneGrad)" filter="url(#boneGlow)" class="v-label" data-v="C2"/>
+                <ellipse cx="0" cy="-30" rx="22" ry="12" fill="url(#boneGrad)" filter="url(#boneGlow)" class="v-label" data-v="C3"/>
+                <ellipse cx="0" cy="0" rx="24" ry="13" fill="url(#boneGrad)" filter="url(#boneGlow)" class="v-label" data-v="C4"/>
+                <ellipse cx="0" cy="30" rx="24" ry="13" fill="#ff4757" opacity="0.6" filter="url(#boneGlow)" class="v-label risk" data-v="C5"/>
+                <ellipse cx="0" cy="60" rx="22" ry="12" fill="url(#boneGrad)" filter="url(#boneGlow)" class="v-label" data-v="C6"/>
+                <ellipse cx="0" cy="90" rx="20" ry="11" fill="url(#boneGrad)" filter="url(#boneGlow)" class="v-label" data-v="C7"/>
+              </g>
+              <g class="labels-3d">
+                <text x="130" y="55" fill="#00d4ff" font-size="10" font-family="JetBrains Mono">C1</text>
+                <text x="130" y="85" fill="#00d4ff" font-size="10" font-family="JetBrains Mono">C2</text>
+                <text x="130" y="115" fill="#00d4ff" font-size="10" font-family="JetBrains Mono">C3</text>
+                <text x="130" y="145" fill="#00d4ff" font-size="10" font-family="JetBrains Mono">C4</text>
+                <text x="130" y="175" fill="#ff4757" font-size="10" font-family="JetBrains Mono">C5 ⚠</text>
+                <text x="130" y="205" fill="#00d4ff" font-size="10" font-family="JetBrains Mono">C6</text>
+                <text x="130" y="235" fill="#00d4ff" font-size="10" font-family="JetBrains Mono">C7</text>
+              </g>
+            </svg>
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner tr"></div>
+            <div class="hud-corner bl"></div>
+            <div class="hud-corner br"></div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="viewer3d">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 15 — Données d'entrée -->
+    <section class="slide" data-slide="15" data-section="data">
+      <div class="slide-inner">
+        <span class="section-tag anim-item">14 — Données</span>
+        <h2 class="anim-item">Données d'entrée</h2>
+        <div class="data-table glass-panel anim-item" id="input-table">
+          <table>
+            <thead>
+              <tr><th>Type</th><th>Format</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr class="table-row"><td>Examens CT cervicaux</td><td><code>DICOM (.dcm)</code></td><td>Coupes axiales empilées</td></tr>
+              <tr class="table-row"><td>Métadonnées DICOM</td><td><code>Tags pydicom</code></td><td>Patient ID, Study UID, PixelSpacing, SliceThickness</td></tr>
+              <tr class="table-row"><td>Unités Hounsfield</td><td><code>Float32</code></td><td>pixel_array × RescaleSlope + RescaleIntercept</td></tr>
+              <tr class="table-row"><td>Volume 3D</td><td><code>np.ndarray (Z,Y,X)</code></td><td>Stack trié par ImagePositionPatient[Z]</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote anim-item">Entraînement : <code>data/train_images/</code> — 7 classes vertébrales — format 2.5D (5 coupes)</p>
+      </div>
+      <button class="btn-animate" data-animate="input-table">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 16 — Données de sortie -->
+    <section class="slide" data-slide="16" data-section="data">
+      <div class="slide-inner">
+        <span class="section-tag anim-item">15 — Données</span>
+        <h2 class="anim-item">Données de sortie</h2>
+        <div class="data-table glass-panel anim-item" id="output-table">
+          <table>
+            <thead>
+              <tr><th>Type</th><th>Format</th><th>Contenu</th></tr>
+            </thead>
+            <tbody>
+              <tr class="table-row"><td>Scores IA</td><td><code>JSON API</code></td><td>scores_par_vertebre : C1–C7, probabilité, niveau_risque</td></tr>
+              <tr class="table-row"><td>Grad-CAM</td><td><code>PNG overlay</code></td><td>Heatmap superposée sur coupe</td></tr>
+              <tr class="table-row"><td>Mesh 3D</td><td><code>JSON</code></td><td>vertices, faces, normals, vertebrae_bounds</td></tr>
+              <tr class="table-row"><td>Rapport</td><td><code>PDF (ReportLab)</code></td><td>Synthèse clinique imprimable</td></tr>
+              <tr class="table-row"><td>Stats</td><td><code>SQLite</code></td><td>Historique examens, métriques dashboard</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="output-table">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 17 — Résultats -->
+    <section class="slide" data-slide="17" data-section="conclusion">
+      <div class="slide-inner">
+        <span class="section-tag anim-item">16 — Résultats</span>
+        <h2 class="anim-item">Résultats & métriques</h2>
+        <div class="results-grid anim-item" id="results-grid">
+          <div class="result-card">
+            <span class="result-value count-up" data-target="99.5">0</span><span class="result-unit">%</span>
+            <span class="result-label">Recall M1 (seuil 0.15)</span>
+          </div>
+          <div class="result-card">
+            <span class="result-value count-up" data-target="95.07">0</span><span class="result-unit">%</span>
+            <span class="result-label">Accuracy M3 (C1–C7)</span>
+          </div>
+          <div class="result-card">
+            <span class="result-value">3</span>
+            <span class="result-label">Modèles IA en production</span>
+          </div>
+          <div class="result-card">
+            <span class="result-value">7</span>
+            <span class="result-label">Modules applicatifs</span>
+          </div>
+        </div>
+        <div class="modules-list anim-item">
+          <span class="module-tag">/login</span>
+          <span class="module-tag">/dashboard</span>
+          <span class="module-tag">/import</span>
+          <span class="module-tag">/viewer/:id</span>
+          <span class="module-tag">/rapport/:id</span>
+          <span class="module-tag">/historique</span>
+          <span class="module-tag">/statistiques</span>
+        </div>
+      </div>
+      <button class="btn-animate" data-animate="results">▶ Animer</button>
+    </section>
+
+    <!-- SLIDE 18 — Perspectives -->
+    <section class="slide slide-final" data-slide="18" data-section="conclusion">
+      <div class="slide-inner">
+        <span class="section-tag anim-item">17 — Conclusion</span>
+        <h2 class="anim-item">Perspectives & remerciements</h2>
+        <div class="perspectives two-col anim-item">
+          <div>
+            <h3>Évolutions futures</h3>
+            <ul class="bullet-list">
+              <li>Validation clinique multi-centres</li>
+              <li>Intégration PACS hospitalier (DICOMweb)</li>
+              <li>Extension thoracique / lombaire</li>
+              <li>Explainability avancée (SHAP, attention maps)</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Démo live</h3>
+            <div class="demo-link-box">
+              <a href="http://localhost:5173" target="_blank" class="demo-link">localhost:5173</a>
+              <div class="qr-placeholder">
+                <svg viewBox="0 0 80 80"><rect fill="#111a2e" width="80" height="80" rx="4"/><g fill="#00d4ff"><rect x="10" y="10" width="20" height="20"/><rect x="50" y="10" width="20" height="20"/><rect x="10" y="50" width="20" height="20"/><rect x="35" y="35" width="10" height="10"/><rect x="50" y="50" width="8" height="8"/><rect x="62" y="50" width="8" height="8"/><rect x="50" y="62" width="8" height="8"/></g></svg>
+                <span>QR Demo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="thanks anim-item">Merci pour votre attention — Questions ?</p>
+        <p class="disclaimer anim-item">MediScanAI v2.0 — Outil d'aide à la décision. Validation médicale obligatoire avant usage clinique.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Notes présentateur (mode P) -->
+  <aside id="presenter-notes" class="presenter-notes hidden">
+    <div class="notes-content" id="notes-content"></div>
+  </aside>
+
+  <!-- Timer présentateur -->
+  <div id="presenter-timer" class="presenter-timer hidden">00:00</div>
+
+  <!-- Barre de navigation -->
+  <nav class="nav-bar" aria-label="Navigation présentation">
+    <button id="btn-prev" class="nav-btn" aria-label="Slide précédente">← Précédent</button>
+    <div class="nav-dots" id="nav-dots" role="tablist"></div>
+    <span class="nav-progress" id="nav-progress">1 / 18</span>
+    <button id="btn-next" class="nav-btn nav-btn-primary" aria-label="Slide suivante">Suivant →</button>
+    <button id="btn-presenter" class="nav-btn nav-btn-icon" title="Mode présentateur (P)" aria-label="Mode présentateur">👁</button>
+    <button id="btn-fullscreen" class="nav-btn nav-btn-icon" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+  </nav>
+
+  <!-- GSAP — seule dépendance CDN, choix justifié : timelines complexes, count-up, stagger professionnel -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
